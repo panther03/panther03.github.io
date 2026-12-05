@@ -1,0 +1,725 @@
+@use "sass:color";
+@import "_light.scss";
+
+$font-main: 'IBM Plex Serif', serif;
+$font-heading: 'IBM Plex Serif', serif;
+$font-mono: 'Source Code Pro', monospace;
+
+/* Contact & Bio */
+/** Contact */
+#contact {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  .information {
+    max-width: 50%;
+  }
+
+  a {
+    border: none;
+  }
+}
+
+.contact-links {
+  display: flex;
+  gap: .7em;
+  width: 200px;
+}
+
+.contact-link-item {
+  flex: auto;
+}
+
+//@media (max-width: 585px) {
+//
+//  .portrait {
+//    border-radius: 50%;
+//  }
+//
+//  #contact {
+//    flex-direction: column;
+//
+//    .portrait {
+//      order: 1;
+//    }
+//
+//    .information {
+//      order: 2;
+//      max-width: 100%;
+//      text-align: center;
+//      justify-content: center;
+//    }
+//
+//    .contact-links {
+//      display: flex;
+//      justify-content: space-evenly;
+//      width: 100%;
+//      flex-wrap: wrap;
+//    }
+//  }
+//}
+
+.portrait-title h1,
+.portrait-title h3,
+.portrait-title h4 {
+  margin: 0;
+}
+
+
+.portrait {
+  width: clamp(9rem, 16vw, 13rem);
+  height: clamp(9rem, 16vw, 13rem);
+  margin: 0;
+  margin-bottom: 2%;
+  background-size: cover;
+}
+.email {
+  width: clamp(9rem, 16vw, 13rem);
+  // lol
+  height: auto;
+  margin-left: 1%;
+  margin-right: 1%;
+  background-size: cover;
+}
+
+.portrait-info {
+  float: right; /* Use 'right' to place the image on the right side */
+  padding: 20px;
+  padding-top:0px;
+}
+
+/*** Contact Links */
+.big-icon {
+  font-size: 2rem;
+}
+
+/** Post RSS */
+.with-feed {
+  display: flex;
+  justify-content: space-between;
+}
+
+/********** Content *********/
+section {
+  margin-top: 3em;
+}
+
+a {
+  color: $font-color;
+  text-decoration: underline $font-color 0.1em dotted;
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus {
+    background: $color-link-active;
+    transition-property: background;
+    transition-duration: 0.2s;
+  }
+}
+
+
+a.unstyled-link {
+  color: $font-color;
+  border: none;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: $font-color;
+    background: none;
+    text-decoration: none;
+  }
+}
+
+/********** Layout **********/
+
+body {
+  background-color: $color-bg;
+  margin-left: 3%;
+  margin-right: 3%;
+}
+
+.real-body {
+  margin-left: 10%;
+  width: 80%;
+  max-width: 600px;
+  
+}
+
+
+header {
+  max-width:none;
+  width: 85%;
+  display: flex;
+  flex-flow: row wrap;
+  border-bottom: 1px solid #ddd;
+  margin-top: 0px;
+  justify-content: space-between;
+  align-items: center;
+  top: 0;
+  padding: 5px 20px;
+
+  h1 {
+    display: flex;
+    align-content: end;
+    align-items: end;
+  }
+
+  a {
+    color: $font-color;
+  }
+}
+
+.name {
+  white-space: nowrap;
+}
+
+nav {
+  flex: 0 0;
+  white-space: nowrap;
+  display: flex;
+  align-content: end;
+  align-items: end;
+  justify-content: space-between;
+}
+
+a.nav-item {
+  //font-variant: small-caps;
+  flex: 1;
+  display: block;
+  // TODO figure out the proper way to specify this margin so it's aligned with my name in the header
+  margin: 25px 0 0 0;
+  padding: 0;
+  //text-transform: uppercase;
+  font-weight: 500;
+  font-size: 1.1em;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid $color-bg;
+  margin-right: 1em;
+  margin-left: 1em;
+
+
+  &.nav-item:last-child {
+    margin-right: 0;
+  }
+
+  &.nav-item:first-child {
+    margin-left: 0;
+  }
+
+  &.nav-item:hover,
+  &.nav-item:focus {
+    transition-property: border-bottom;
+    border-bottom: 2px solid $font-color;
+    transition-duration: 0.2s;
+    background: none;
+  }
+
+}
+
+nav a.active {
+  color: $font-color;
+}
+
+.container {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+footer {
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-weight: 300;
+  font-size: 80%;
+  text-align: center;
+}
+
+/********** Basic styling **********/
+
+body {
+  font-family: $font-main;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: $font-color;
+  text-rendering: optimizeLegibility;
+  counter-reset: sidenote-counter;
+}
+
+h1,
+h2 {
+  font-family: $font-heading;
+  margin-block-start: 0em;
+  margin-block-end: 0em;
+  margin-top: 1.2em;
+  margin-bottom: 0.1em;
+  line-height: 1.1;
+
+  &+p {
+    margin-top: .5em;
+  }
+
+}
+
+h3 {
+  font-family: $font-heading;
+  margin-block-start: 0em;
+  margin-block-end: 0em;
+  margin-top: 1em;
+  line-height: 1.1;
+
+  &+p {
+    margin-top: 0px;
+  }
+}
+
+h1 {
+  font-size: 3em;
+}
+
+h2 {
+  font-size: 2.3em;
+}
+
+h3 {
+  font-size: 1.6em;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  hyphens: none;
+}
+
+h4,
+h5,
+h6 {
+  color: red
+}
+
+hr {
+  border: 0;
+  height: auto;
+  background: none;
+  text-align: center;
+  margin: 2.5em auto;
+  overflow: visible;
+
+  &::after {
+    content: "❀❀❀";
+    color: $color-post-tease;
+    letter-spacing: 0.6em;
+  }
+}
+
+p {
+  margin: 1em 0px 1em 0px;
+  text-align: left;
+}
+
+ul {
+  list-style: circle;
+
+  li {
+    margin-bottom: 0.5em;
+  }
+}
+
+ol {
+  list-style: decimal;
+}
+
+ol,
+ul {
+  margin-top: 0;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  text-align: left;
+  border-top: 1px solid #E1E1E1;
+  border-bottom: 1px solid #E1E1E1;
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
+}
+
+
+figcaption {
+  margin-top: 15px;
+  font-size: 80%;
+}
+
+dt {
+  margin-top: 15px;
+}
+
+/** Publication styling */
+.publication {
+  margin-bottom: 0.8em;
+  display: flex;
+  flex-flow: row wrap;
+
+  &-venue {
+    font-weight: 300;
+    vertical-align: top;
+    flex: 1 100%;
+  }
+
+  &-venue i {
+    font-weight: 400;
+  }
+
+  &-details {
+    vertical-align: top;
+    flex: 1 100%;
+    margin-left: 1em;
+    flex: 1 1;
+  }
+
+  &-title {
+    font-size: 1.1em;
+    line-height: 1.3;
+    hyphens: none;
+    margin-bottom: 0.2em;
+  }
+
+  &-title a {
+    text-decoration: underline #aaa 0.12em dotted;
+    text-underline-offset: 0.2em;
+  }
+
+  &-author {
+    color: $font-color;
+  }
+
+  &-highlight {
+    font-weight: bold;
+    color: $font-color;
+  }
+
+  &-link>a {
+    font-size: 0.92em;
+    margin-left: -0.6em;
+    margin-right: 0.2em;
+  }
+}
+
+/** Post Styling */
+.post-tease {
+  color: #999;
+  font-size: 0.9em;
+}
+
+.post {
+  img {
+    max-width: 90%;
+  }
+
+  h2 {
+    padding-top: 15px;
+    margin-top: 30px;
+    max-width: 600px;
+  }
+}
+
+.post-header {
+  margin-bottom: 2em;
+
+  .date {
+    margin-top: -0.3em;
+  }
+}
+
+/*** Sidenotes */
+
+.sidenote,
+.marginnote {
+  float: right;
+  clear: right;
+  margin-right: -60%;
+  width: 300px;
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  vertical-align: baseline;
+  position: relative;
+}
+
+.sidenote-number-text,
+.sidenote-prefix {
+  display: inline-block;
+  font-size: 80%;
+  top: -0.5rem;
+}
+
+.sidenote-number-text {
+  margin-left: -0.5em;
+  left: 0.1rem;
+}
+
+.sidenote-prefix {
+  margin-right: 0.25em;
+}
+
+.sidenote-number-text,
+.sidenote-prefix {
+  position: relative;
+  vertical-align: baseline;
+}
+
+label.sidenote-number {
+  display: inline;
+}
+
+input.margin-toggle {
+  display: none;
+}
+
+label.margin-toggle:not(.sidenote-number) {
+  display: inline;
+}
+
+@media (max-width: 1130px) {
+  label.margin-toggle:not(.sidenote-number) {
+    display: inline;
+  }
+
+  .sidenote,
+  .marginnote {
+    display: none;
+  }
+
+  .margin-toggle:checked+.sidenote,
+  .margin-toggle:checked+.marginnote {
+    display: block;
+    float: left;
+    left: 1rem;
+    clear: both;
+    width: 95%;
+    margin: 1rem 2.5%;
+    position: relative;
+  }
+
+  label {
+    cursor: pointer;
+  }
+}
+
+label.sidenote-number {
+  display: inline;
+}
+
+label.margin-toggle:not(.sidenote-number) {
+  display: none;
+}
+
+/*** Footnotes */
+.footnote-definition>p {
+  display: inline;
+}
+
+.footnote-definition {
+  margin-bottom: 1em;
+}
+
+/********** Additional styling **********/
+div.footnotes {
+  max-width: 600px;
+  border-top: 1px dashed #AAAAAA;
+  margin-top: 40px;
+  font-size: 80%;
+}
+
+.center {
+  text-align: center;
+}
+
+.date {
+  font-weight: 300;
+  text-align: left;
+}
+
+.news {
+  font-size: .87em;
+}
+
+.blurb {
+  margin-bottom: 0.8em;
+  display: flex;
+  flex-flow: row wrap;
+
+  &>.date {
+    vertical-align: top;
+    flex: 1 100%;
+  }
+
+  &>.description {
+    vertical-align: top;
+    margin-left: 1em;
+    flex: 1 1;
+  }
+
+  &>.description>.title {
+    vertical-align: top;
+  }
+
+  & p {
+    display: inline;
+  }
+}
+
+@media screen and (min-width: 585px) {
+  .name {
+    flex: 1 0;
+  }
+
+  a.nav-item:first-child {
+    margin-left: 2em;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .blurb>.date {
+    text-align: right;
+    flex: 0 0 65px;
+  }
+
+  .blurb {
+    margin-bottom: 4px;
+  }
+
+  .publication-venue {
+    margin-left: 1em;
+    text-align: right;
+    flex: 0 0 100px;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .real-body {
+    width: 65%;
+    margin-left: 12%;
+  }
+  header {
+    width: 75%;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .real-body {
+    width: 60%;
+    margin-left: 15%;
+  }
+  header {
+    width: 75%;
+  }
+  
+}
+
+@media screen and (min-width: 1800px) {
+  .real-body {
+    //margin-left: 25%;
+    max-width: 800px;
+  }
+
+  .sidenote,
+  .marginnote {
+    margin-right: -45%;
+  }
+}
+
+@media screen and (min-width: 2100px) {
+  .real-body {
+    //margin-left: 30%;
+  }
+}
+
+pre {
+  font-size: 90%;
+  border-radius: 5px;
+  max-width: inherit;
+  padding: .8em;
+  overflow: auto;
+  max-height: 20em;
+  background-color: $color-bg;
+  border-left: 2px solid #aaa;
+}
+
+code {
+  font-family: $font-mono;
+  overflow: scroll;
+  max-width: inherit;
+  max-lines: 10;
+}
+
+.name {
+  white-space: nowrap;
+  font-size:1.4em;
+  display: block;
+}
+
+a.nav-item {
+  margin-left: 1em;
+  margin-right: 0;
+}
+
+a.nav-item:last-child {
+  margin-right: 0;
+}
+
+@media screen and (max-width: 768px) {
+  nav {
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  a.nav-item {
+    margin-left: 0.5em;
+  }
+}
+
+details {
+  margin-bottom: .5em;
+  padding-left: .2em;
+
+  p {
+    margin-top: .2em;
+    margin-left: 1.5em;
+  }
+}
+
+blockquote {
+  max-width: 90%;
+  background-color: color.scale($color-bg-blockquote, $alpha: -60%);
+  border-left: 5px solid color.scale(black, $alpha: -70%);
+  padding: 10px;
+  margin: 10px 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.cv-icon {
+  display: inline-grid;
+  place-items: center;
+  font: 700 1.5em system-ui, sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  color: inherit;
+}

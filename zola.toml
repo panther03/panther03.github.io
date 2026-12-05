@@ -1,0 +1,30 @@
+# The URL the site will be built for
+base_url = "https://panther03.github.io"
+author = "Julien de Castelnau"
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = true
+
+# Whether to build a search index to be used later on by a JavaScript library
+build_search_index = false
+
+[markdown]
+
+external_links_target_blank = true
+external_links_no_follow = true
+external_links_no_referrer = true
+smart_punctuation = true
+
+[markdown.highlighting]
+style = "inline"
+light_theme = "solarized-light"
+dark_theme = "solarized-dark"
+
+[extra]
+# Put all your custom variables here
+news_items = 8
+post_items = 7
+author = [
+    { name = "Giovanni De Micheli", link = "https://si2.epfl.ch/demichel/"},
+    { name = "Mingfei Yu", link = "https://scholar.google.com/citations?user=T6xTXDsAAAAJ&hl=en"}
+]

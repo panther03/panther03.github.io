@@ -1,0 +1,36 @@
+// _light.scss
+// Converted from SASS to SCSS
+
+// Theme variables for site styling
+
+// solarized
+$base03:    #002b36;
+$base02:    #073642;
+$base01:    #586e75;
+$base00:    #657b83;
+$base0:     #839496;
+$base1:     #93a1a1;
+$base2:     #eee8d5;
+$base3:     #fdf6e3;
+$yellow:    #b58900;
+$orange:    #cb4b16;
+$red:       #dc322f;
+$magenta:   #d33682;
+$violet:    #6c71c4;
+$blue:      #268bd2;
+$cyan:      #2aa198;
+$green:     #859900;
+
+// Colors
+$color-bg: $base3;
+$font-color: $base01;
+$color-link-active: #fbf3f3;
+$color-h4: red;
+
+$color-bg-blockquote: #f0f0e8;
+$color-bg-blockquote-border: #e0e0d8;
+$color-post-tease: #999;
+$color-blockquote-shadow: rgba(0, 0, 0, 0.08);
+$color-blockquote-shadow2: rgba(0, 0, 0, 0.04);
+
+$color-table-border: $color-bg-blockquote-border;

@@ -1,0 +1,147 @@
+{# Components used across the site templates. Registered globally: no import needed. #}
+
+{# Heading with anchor link #}
+{% component m.anchor_heading(content: string, size = "2") %}
+<h{{size}} id="{{ content | slugify }}" style="margin-bottom:5px">
+  {{ content }}
+</h{{size}}>
+{% endcomponent m.anchor_heading %}
+
+{# Contact list item #}
+{% component m.contact(classes: string, link: string, alt: string) %}
+<a alt="{{ alt }}" class="unstyled-link" itemprop="sameAs" href="{{ link }}" target="_blank" rel="noopener">
+  <i class="{{ classes }} contact-link-item big-icon"></i>
+</a>
+{% endcomponent m.contact %}
+
+{# Styling for Posts #}
+{% component m.generate_post(post: map) %}
+<div class="blurb">
+  <div class="date">{{ post.date | date(format="%b ’%y") }}</div>
+  <div class="description">
+    {% if post.extra?.external %}
+    <a href="{{ post.extra.external | safe }}">
+      {% else %}
+      <a href="{{ post.permalink | safe }}">
+        {% endif %}
+        {{ post.title | safe }}
+      </a><br />
+      <div class="post-tease">
+        {{ post.extra?.summary or "" }}
+      </div>
+  </div>
+</div>
+{% endcomponent m.generate_post %}
+
+{# Styling for News items #}
+{% component m.generate_news(post: map) %}
+<div class="blurb">
+  <div class="date">{{ post.date | date(format="%b ’%y") }}</div>
+  <div class="description">
+    {% if post.extra?.kind %}
+      {% if post.extra.kind == "award" %}
+        <i class="fa fa-medal" style="color: #d3af37;"></i>
+      {% elif post.extra.kind == "talk" %}
+        <i class="fa fa-bullhorn" style="color: grey; transform: rotate(-30deg);"></i>
+      {% elif post.extra.kind == "paper" %}
+        <i class="fa fa-scroll" style="color: #A362C6;"></i>
+      {% endif %}
+    {% endif %}
+    {{ post.content | safe }}
+  </div>
+</div>
+{% endcomponent m.generate_news %}
+
+{# Styling for authors in publication list. `authors` is config.extra.author,
+   passed explicitly because components cannot read globals. #}
+{% component m.author(name: string, authors: array) %}
+{%- if name == "Julien de Castelnau" -%}
+<span class="publication-highlight">{{ name }}</span>
+{%- else -%}
+{%- set links = [a.link for a in authors if a.name == name] -%}
+<span class="publication-author">
+  {%- if links -%}
+  <!-- Link in author website if present -->
+  <a href="{{ links[0] }}" class="unstyled-link">
+    {%- endif -%}
+    {{ name }}
+    {%- if links -%}
+  </a>
+  {%- endif -%}
+</span>
+{%- endif -%}
+{% endcomponent m.author %}
+
+{# Styling for a publication item #}
+{% component m.publication(pub: map, authors: array) %}
+<div class="publication">
+  <div class="publication-venue">
+    {% if not pub.extra?.publication_short %}
+    <i>Draft</i>
+    {% else %}
+    {{- pub.extra.publication_short -}}
+    &nbsp;
+    {{ pub.date | date(format="’%y") }}
+    {% endif %}
+  </div>
+  <div class="publication-details">
+    <div class="publication-title">
+      {% if pub.extra?.pdf_local %}
+        <a href={{ get_url(path=pub.extra.pdf_local) }}>
+      {% endif %}
+      {% if pub.extra?.pdf %}
+        <a href= {{ pub.extra.pdf }}>
+      {% endif %}
+      {{ pub.title | safe }}
+      {% if pub.extra?.pdf_local %}
+        </a>
+      {% endif %}
+      {% if pub.extra?.pdf %}
+        </a>
+      {% endif %}
+    </div>
+    <div>
+      {% for name in pub.extra.authors %}
+      {{<m.author name={name} authors={authors} />}}{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </div>
+    {% if pub.extra?.awards %}
+    <!-- Award -->
+    {% for award in pub.extra.awards %}
+      <div>
+        <i class="fa fa-medal" style="color: #d3af37;"></i>
+        <b>{{ award }}</b>
+      </div>
+    {% endfor %}
+    {% endif %}
+    <div class="publication-links">
+      {% set urls = pub.extra?.urls or [] %}
+      {% set sorted_links = urls | sort(attribute="name") %}
+      {% for link in sorted_links %}
+      <span class="publication-link">
+        {% if link.url is starting_with(pat="https") %}
+          {% set full_link = link.url %}
+        {% else %}
+          {% set full_link = get_url(path=link.url) %}
+        {% endif %}
+        <a class="unstyled-link" href="{{ full_link }}">
+          【&#8239;{{ link.name }}&#8239;】
+        </a>
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endcomponent m.publication %}
+
+{# Author list for the CV, which does not link out to author websites #}
+{% component m.cv_authors(names: array) -%}
+{%- for name in names -%}
+{%- if name == "Julien de Castelnau" -%}
+<span class="publication-highlight">{{ name }}</span>
+{%- else -%}
+<span class="publication-author">{{ name }}</span>
+{%- endif -%}
+{%- if not loop.last -%}, {% endif -%}
+{%- endfor -%}
+{%- endcomponent m.cv_authors %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Contact -->
+<!-- <div id="contact">
+  <div class="information">
+    <div class="portrait-title">
+      <h1 class="portrait-name">Julien de Castelnau</h1>
+      <h3>Assistant Professor</h3>
+       <span itemprop="name">Massachusetts Institute of Technology</span>
+      <br/>
+       <span itemprop="name">Electrical Engineering &amp; Computer Science</span>
+    </div>
+
+    <div class="contact-links">
+      {{<m.contact link="mailto:rnigam@mit.edu" classes="fa fa-envelope" alt="email contact" />}}
+      
+      {{<m.contact link="//scholar.google.com/citations?user=RNL2GjEAAAAJ" classes="ai ai-google-scholar" alt="google scholar" />}}
+      <a class="cv-icon unstyled-link" href="{{get_url(path='/cv')}}" aria-label="Curriculum Vitae">CV</a>
+    </div>
+  </div>
+
+  
+</div> -->
+
+<!-- Bio -->
+<section>
+  <div>
+    <div class="portrait-info">
+      <div class="portrait" style="background-image: url({{get_url(path='/img/me.png')}});"></div>
+      <img class="email" src="{{get_url(path='/img/email2.png')}}"></img>
+<!--      <div class="email" style="background-image: ;"></div> -->
+      <!-- {{<m.contact link="//github.com/panther03" classes="fab fa-github" alt="github profile" />}} -->
+    </div>
+    <div class="bio">
+      {% set page = get_page(path="about.md") %}
+      {{ page.content | safe }}
+    </div>
+  </div>
+  <!--div class="more">
+    <a href="{{get_url(path='/full-bio')}}">
+      Full Bio
+      <i class="fa fa-angle-double-right"></i>
+    </a>
+  </div-->
+
+  <!-- News -->
+  <span class="news">
+  <h2>News</h2>
+  {% set news = get_section(path="news/_index.md") %}
+  {% set items = config.extra.news_items %}
+  {% for post in (news.pages | sort(attribute="date") | reverse)[:items] %}
+  {{<m.generate_news post={post} />}}
+  {% endfor %}
+  <div class="more">
+    <a href={{ get_url(path="/news") }}>
+      All News
+      <i class="fa fa-angle-double-right"></i>
+    </a>
+  </div>
+  </span>
+</section>
+
+<!-- Publications -->
+<section>
+  {{<m.anchor_heading content="Publications" />}}
+  {% set news = get_section(path="publication/_index.md") %}
+
+  <!-- Thesis -->
+  {{<m.anchor_heading content="Thesis" size="3" />}}
+  {% for pub in [p for p in news.pages if p.extra?.type == "thesis"] | sort(attribute="date") | reverse %}
+  {{<m.publication pub={pub} authors={config.extra.author} />}}
+  {% endfor %}
+
+  <!-- Conference Publications -->
+  <!-- this guy has no publications!! -->
+  <!-- {{<m.anchor_heading content="Conferences" size="3" />}}
+  {% for pub in [p for p in news.pages if p.extra?.type == "conf"] | sort(attribute="date") | reverse %}
+  {{<m.publication pub={pub} authors={config.extra.author} />}}
+  {% endfor %} -->
+
+  <!-- Workshop Publications -->
+  {{<m.anchor_heading content="Workshops" size="3" />}}
+  {% for pub in [p for p in news.pages if p.extra?.type == "workshop"] | sort(attribute="date") | reverse %}
+  {{<m.publication pub={pub} authors={config.extra.author} />}}
+  {% endfor %}
+</section>
+
+<!-- Blog Posts -->
+<section>
+  <h2 id="posts">Posts
+    <sup>
+      <a class="unstyled-link" href="{{ get_url(path="post/atom.xml") }}">
+        <i class="fas fa-rss"></i>
+      </a>
+    </sup>
+  </h2>
+  {% set news = get_section(path="post/_index.md") %}
+  {% set items = config.extra.post_items %}
+  {% for post in (news.pages | sort(attribute="date") | reverse)[:items] %}
+  {{<m.generate_post post={post} />}}
+  {% endfor %}
+  <div class="more">
+    <a href={{ get_url(path="/post") }}>
+      All Posts
+      <i class="fa fa-angle-double-right"></i>
+    </a>
+  </div>
+</section>
+
+{% endblock content %}
